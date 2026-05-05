@@ -1,0 +1,145 @@
+{% extends 'zindua/base.html' %}
+
+{% block extra_head %}
+<style>
+    .prog-card {
+        background: var(--white);
+        border: 1px solid #E5E7EB;
+        border-radius: var(--radius);
+        padding: 2rem;
+        transition: box-shadow 0.2s, transform 0.2s;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .prog-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-3px); }
+
+    .prog-title {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+    }
+
+    .prog-desc { color: var(--grey); font-size: 0.95rem; margin-bottom: 1.25rem; flex: 1; }
+
+    .topics-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .topic-tag {
+        background: var(--light-grey);
+        color: var(--off-black);
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 500;
+    }
+
+    .prog-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 1rem;
+        border-top: 1px solid #F3F4F6;
+        margin-top: auto;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .prog-fee {
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--green);
+    }
+
+    .prog-meta-row {
+        display: flex;
+        gap: 1rem;
+        color: var(--grey);
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .programmes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .total-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #F0FDF4;
+        color: var(--green-dark);
+        border: 1px solid #BBF7D0;
+        padding: 0.4rem 1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>Our <span class="green">Programmes</span></h1>
+    <p>Practical, project-based learning in the most in-demand tech fields.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <div class="total-pill">
+            {{ total_count }} Programmes Available
+        </div>
+
+        <div class="programmes-grid">
+            {% for prog in programmes %}
+            <div class="prog-card">
+
+                <div class="prog-title">{{ prog.name }}</div>
+
+                {% if prog.level == 'Beginner' %}
+                    <span class="badge badge-green">{{ prog.level }}</span>
+                {% elif prog.level == 'Intermediate' %}
+                    <span class="badge badge-blue">{{ prog.level }}</span>
+                {% else %}
+                    <span class="badge badge-orange">{{ prog.level }}</span>
+                {% endif %}
+
+                <div class="prog-meta-row" style="margin-top:0.75rem;">
+                    <span>Duration: {{ prog.duration }}</span>
+                </div>
+
+                <p class="prog-desc">{{ prog.description }}</p>
+
+                <div class="topics-list">
+                    {% for topic in prog.topics %}
+                        <span class="topic-tag">{{ topic }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="prog-footer">
+                    <span class="prog-fee">{{ prog.fee }}</span>
+                    <a href="{% url 'zindua:contact' %}" class="btn btn-primary" style="padding:0.5rem 1.25rem; font-size:0.9rem;">Apply Now</a>
+                </div>
+
+            </div>
+            {% empty %}
+            <p style="color:var(--grey);">No programmes available right now. Check back soon!</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends 'zindua/base.html' %}
+
+{% block title %}Zindua School - Learn Tech in Africa{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero {
+        background: var(--off-black);
+        padding: 6rem 2rem 5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle, #00C16A18 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+
+    .hero-inner { position: relative; max-width: 760px; margin: 0 auto; }
+
+    .hero-pill {
+        display: inline-block;
+        background: #00C16A22;
+        color: var(--green);
+        padding: 0.3rem 1rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        margin-bottom: 1.5rem;
+        border: 1px solid #00C16A44;
+    }
+
+    .hero h1 {
+        font-family: var(--font-head);
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+        font-weight: 800;
+        color: var(--white);
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+        margin-bottom: 1.25rem;
+    }
+
+    .hero h1 .accent { color: var(--green); }
+
+    .hero p {
+        color: #9CA3AF;
+        font-size: 1.15rem;
+        max-width: 500px;
+        margin: 0 auto 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .stats-strip { background: var(--light-grey); padding: 3rem 2rem; }
+
+    .stats-grid {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .stat-item { padding: 1.5rem; }
+
+    .stat-number {
+        font-family: var(--font-head);
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--green);
+        letter-spacing: -0.03em;
+        display: block;
+    }
+
+    .stat-label { color: var(--grey); font-size: 0.9rem; }
+
+    .prog-name {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .prog-meta {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        color: var(--grey);
+    }
+
+    .cta-band {
+        background: var(--green);
+        padding: 4rem 2rem;
+        text-align: center;
+        margin-top: 5rem;
+    }
+
+    .cta-band h2 {
+        font-family: var(--font-head);
+        font-size: clamp(1.75rem, 4vw, 2.75rem);
+        font-weight: 800;
+        color: var(--white);
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+    }
+
+    .cta-band p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; font-size: 1.05rem; }
+
+    .btn-white { background: var(--white); color: var(--green-dark); font-weight: 700; }
+    .btn-white:hover { background: #F0FDF4; transform: translateY(-1px); }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-inner">
+        <span class="hero-pill">Based in Nairobi, Kenya</span>
+        <h1>Learn to Build.<br><span class="accent">Get Hired.</span></h1>
+        <p>Zindua School offers practical tech programmes designed for the African job market. No fluff - just skills.</p>
+        <div class="hero-btns">
+            <a href="{% url 'zindua:programmes' %}" class="btn btn-primary">Explore Programmes</a>
+            <a href="{% url 'zindua:about' %}" class="btn btn-outline" style="color:#fff; border-color:#374151;">Our Story</a>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="stats-grid">
+        {% for stat in stats %}
+        <div class="stat-item">
+            <span class="stat-number">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <p class="section-title">Popular Programmes</p>
+        <p class="section-sub">Practical, industry-focused tracks taught by working professionals.</p>
+
+        <div class="grid-3">
+            {% for prog in featured_programmes %}
+            <div class="card">
+                <div class="prog-name">{{ prog.name }}</div>
+                <p style="color: var(--grey); font-size:0.95rem;">{{ prog.description|truncatewords:18 }}</p>
+                <div class="prog-meta">
+                    <span>Duration: {{ prog.duration }}</span>
+                    <span>·</span>
+                    <span>{{ prog.level }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="text-align:center; margin-top:2.5rem;">
+            <a href="{% url 'zindua:programmes' %}" class="btn btn-outline">View All Programmes</a>
+        </div>
+    </div>
+</section>
+
+<div class="cta-band">
+    <h2>Ready to Start Your Tech Journey?</h2>
+    <p>Join thousands of graduates who are now working in the tech industry.</p>
+    <a href="{% url 'zindua:contact' %}" class="btn btn-white">Get In Touch</a>
+</div>
+
+{% endblock %}

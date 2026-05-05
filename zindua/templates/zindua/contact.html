@@ -1,0 +1,212 @@
+{% extends 'zindua/base.html' %}
+
+{% block extra_head %}
+<style>
+    .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    @media (max-width: 768px) {
+        .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .contact-info h2 {
+        font-family: var(--font-head);
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+    }
+
+    .contact-info p { color: var(--grey); margin-bottom: 2rem; }
+
+    .detail-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        margin-bottom: 1.25rem;
+        padding: 1rem;
+        background: var(--light-grey);
+        border-radius: var(--radius);
+    }
+
+    .detail-label { font-size: 0.78rem; color: var(--grey); text-transform: uppercase; letter-spacing: 0.06em; }
+    .detail-value { font-weight: 600; color: var(--off-black); }
+
+    .form-card {
+        background: var(--white);
+        border: 1px solid #E5E7EB;
+        border-radius: var(--radius);
+        padding: 2.5rem;
+    }
+
+    .form-card h3 {
+        font-family: var(--font-head);
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--off-black);
+        margin-bottom: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid #D1D5DB;
+        border-radius: 8px;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        color: var(--off-black);
+        background: var(--white);
+        transition: border-color 0.2s;
+        outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px #00C16A18;
+    }
+
+    textarea { resize: vertical; min-height: 130px; }
+
+    .submit-btn {
+        width: 100%;
+        padding: 0.9rem;
+        background: var(--green);
+        color: var(--white);
+        border: none;
+        border-radius: var(--radius);
+        font-family: var(--font-head);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+    }
+
+    .submit-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .success-banner {
+        background: #F0FDF4;
+        border: 1.5px solid #86EFAC;
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+        color: #15803D;
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>Get In <span class="green">Touch</span></h1>
+    <p>Have questions about our programmes? We'd love to hear from you.</p>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-layout">
+
+            <div class="contact-info">
+                <h2>We're right here in Nairobi</h2>
+                <p>Whether you want to apply, ask about a programme, or just say hello - reach out anytime.</p>
+
+                <div class="detail-item">
+                    <div>
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">{{ contact_details.address }}</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div>
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">{{ contact_details.phone }}</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div>
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">{{ contact_details.email }}</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div>
+                        <div class="detail-label">Office Hours</div>
+                        <div class="detail-value">{{ contact_details.hours }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card">
+
+                {% if message_sent %}
+                <div class="success-banner">
+                    Message sent! We'll get back to you within 24 hours.
+                </div>
+                {% endif %}
+
+                <h3>Send us a message</h3>
+
+                <form method="post" action="{% url 'zindua:contact' %}">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="e.g. Amina Odhiambo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">I'm interested in...</label>
+                        <select id="subject" name="subject">
+                            <option value="">-- Select a programme --</option>
+                            <option value="software">Software Engineering</option>
+                            <option value="data">Data Science & ML</option>
+                            <option value="design">UI/UX Design</option>
+                            <option value="security">Cybersecurity</option>
+                            <option value="cloud">Cloud & DevOps</option>
+                            <option value="mobile">Mobile Development</option>
+                            <option value="other">Just saying hello!</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us a bit about yourself and what you're hoping to learn..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

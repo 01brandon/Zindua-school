@@ -1,0 +1,118 @@
+{% extends 'zindua/base.html' %}
+
+{% block extra_head %}
+<style>
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+
+    .team-card {
+        background: var(--white);
+        border: 1px solid #E5E7EB;
+        border-radius: var(--radius);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .team-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+    .team-name {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 1.05rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .team-role { color: var(--green); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .team-bio  { color: var(--grey); font-size: 0.9rem; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+
+    .value-card {
+        background: var(--light-grey);
+        border-radius: var(--radius);
+        padding: 1.75rem;
+    }
+
+    .value-title {
+        font-family: var(--font-head);
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+    }
+
+    .value-desc { color: var(--grey); font-size: 0.9rem; }
+
+    .info-band {
+        background: var(--off-black);
+        color: var(--white);
+        border-radius: var(--radius);
+        padding: 3rem;
+        display: flex;
+        gap: 3rem;
+        flex-wrap: wrap;
+        margin-bottom: 4rem;
+    }
+
+    .info-band .info-item { flex: 1; min-width: 160px; }
+    .info-band .info-label { color: #6B7280; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .info-band .info-value { font-family: var(--font-head); font-size: 1.3rem; font-weight: 700; color: var(--white); margin-top: 0.3rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+    <h1>About <span class="green">Zindua</span></h1>
+    <p>{{ school_info.mission }}</p>
+</div>
+
+<section class="section">
+    <div class="container">
+
+        <div class="info-band">
+            <div class="info-item">
+                <div class="info-label">Founded</div>
+                <div class="info-value">{{ school_info.founded }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Location</div>
+                <div class="info-value">{{ school_info.location }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Focus</div>
+                <div class="info-value">Tech Education</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Our Values</h2>
+        <p class="section-sub">The principles that guide everything we do at Zindua.</p>
+
+        <div class="values-grid" style="margin-bottom:4rem;">
+            {% for value in values %}
+            <div class="value-card">
+                <div class="value-title">{{ value.title|capfirst }}</div>
+                <div class="value-desc">{{ value.desc }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <h2 class="section-title">Meet the Team</h2>
+        <p class="section-sub">The humans behind Zindua School.</p>
+
+        <div class="team-grid">
+            {% for member in team %}
+            <div class="team-card">
+                <div class="team-name">{{ member.name|title }}</div>
+                <div class="team-role">{{ member.role }}</div>
+                <div class="team-bio">{{ member.bio }}</div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <p style="text-align:center; color:var(--grey); margin-top:1.5rem; font-size:0.9rem;">
+            {{ team|length }} amazing team members and counting!
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

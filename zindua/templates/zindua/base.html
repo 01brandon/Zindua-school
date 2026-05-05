@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title }} | Zindua School{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --green:      #00C16A;
+            --green-dark: #009B54;
+            --black:      #0A0A0A;
+            --off-black:  #111827;
+            --grey:       #6B7280;
+            --light-grey: #F3F4F6;
+            --white:      #FFFFFF;
+            --radius:     12px;
+            --font-head:  'Sora', sans-serif;
+            --font-body:  'DM Sans', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--white);
+            color: var(--off-black);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E5E7EB;
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--black);
+            text-decoration: none;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-logo span { color: var(--green); }
+
+        .nav-links {
+            display: flex;
+            gap: 0.25rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--grey);
+            font-weight: 500;
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--off-black);
+            background: var(--light-grey);
+        }
+
+        main { min-height: calc(100vh - 64px - 220px); }
+
+        footer {
+            background: var(--off-black);
+            color: #9CA3AF;
+            padding: 3rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-inner { max-width: 1100px; margin: 0 auto; }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #374151;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand .nav-logo { color: var(--white); }
+        .footer-brand p { margin-top: 0.5rem; font-size: 0.9rem; max-width: 280px; }
+
+        .footer-links h4 {
+            color: var(--white);
+            font-family: var(--font-head);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+        .footer-links a { color: #9CA3AF; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--green); }
+
+        .footer-bottom {
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5rem 0; }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-sub {
+            color: var(--grey);
+            font-size: 1.05rem;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-green  { background: #DCFCE7; color: #15803D; }
+        .badge-blue   { background: #DBEAFE; color: #1D4ED8; }
+        .badge-orange { background: #FFEDD5; color: #C2410C; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: var(--font-body);
+        }
+
+        .btn-primary { background: var(--green); color: #fff; }
+        .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--off-black);
+            border: 2px solid #D1D5DB;
+        }
+
+        .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #E5E7EB;
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+        .page-hero {
+            background: var(--off-black);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-family: var(--font-head);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .page-hero p { color: #9CA3AF; font-size: 1.1rem; max-width: 540px; margin: 0 auto; }
+        .page-hero .green { color: var(--green); }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'zindua:home' %}" class="nav-logo">Zindua<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="{% url 'zindua:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+                <li><a href="{% url 'zindua:about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+                <li><a href="{% url 'zindua:programmes' %}" class="{% if request.resolver_match.url_name == 'programmes' %}active{% endif %}">Programmes</a></li>
+                <li><a href="{% url 'zindua:contact' %}" class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="{% url 'zindua:home' %}" class="nav-logo">Zindua<span style="color:var(--green)">.</span></a>
+                    <p>Training Africa's next generation of tech talent. One student at a time.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Pages</h4>
+                    <ul>
+                        <li><a href="{% url 'zindua:home' %}">Home</a></li>
+                        <li><a href="{% url 'zindua:about' %}">About</a></li>
+                        <li><a href="{% url 'zindua:programmes' %}">Programmes</a></li>
+                        <li><a href="{% url 'zindua:contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#">hello@zindua.school</a></li>
+                        <li><a href="#">Westlands, Nairobi</a></li>
+                        <li><a href="#">+254 700 000 000</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; {% now "Y" %} Zindua School. All rights reserved.</span>
+                <span>Built with Django</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
